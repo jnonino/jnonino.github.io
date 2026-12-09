@@ -26,7 +26,7 @@ sections:
   projects: false
   experience: false
   tech_stack: false
-  credentials: false
+  credentials: true
   github_activity: false
   contact: true
 
