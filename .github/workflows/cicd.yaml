@@ -1,0 +1,70 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  HUGO_VERSION: 0.171.2
+
+jobs:
+  build-site:
+    name: build-site
+    runs-on: ubuntu-latest
+    container: ghcr.io/cn-docker/hugo:v0.171.2
+    permissions:
+      contents: read
+    steps:
+      - name: Record date and time
+        run: |
+          echo "#####"
+          echo "Current date and time: $(date)"
+          echo "#####"
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch Hugo modules
+        run: |
+          go version
+          hugo mod get
+          hugo mod verify
+
+      - name: Build site
+        run: hugo --gc --minify --environment production
+
+      - name: Upload artifact
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: public
+
+  deploy-site:
+    name: deploy-site
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: build-site
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # To get the right token to deploy to GitHub Pages
+      pages: write    # This is to deploy GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
