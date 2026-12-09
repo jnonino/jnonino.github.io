@@ -19,8 +19,22 @@ env:
   HUGO_VERSION: 0.171.2
 
 jobs:
+  spell-checker:
+    runs-on: ubuntu-latest
+    container: ghcr.io/cn-docker/cspell:10.5.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: recursive
+      - name: CSpell English
+        run: task spell-check
+
   build-site:
     name: build-site
+    needs: spell-checker
     runs-on: ubuntu-latest
     container: ghcr.io/cn-docker/hugo:v0.171.2
     permissions:
@@ -31,23 +45,15 @@ jobs:
           echo "#####"
           echo "Current date and time: $(date)"
           echo "#####"
-
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Fetch Hugo modules
-        run: |
-          go version
-          hugo mod get
-          hugo mod verify
-
-      - name: Build site
-        run: hugo --gc --minify --environment production
-
-      - name: Upload artifact
+          submodules: recursive
+      - name: Build with Hugo
+        run: task build ENV=production
+      - name: Upload the built site
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
