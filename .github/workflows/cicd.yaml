@@ -61,7 +61,7 @@ jobs:
 
   deploy-site:
     name: deploy-site
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main'
     needs: build-site
     runs-on: ubuntu-latest
     permissions:
