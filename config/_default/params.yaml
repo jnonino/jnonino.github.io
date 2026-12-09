@@ -10,8 +10,8 @@ hero_chips:
   - "Kubernetes"
   - "GitHub Actions"
   - "Python"
-avatar: "/img/avatar.webp"      # Stored in static/img/
-site_image: "/img/share.jpg"     # OpenGraph share preview
+avatar: "/img/avatar.jpeg"    # Stored in static/img/
+site_image: "/img/share.jpg"  # OpenGraph share preview
 verified_badge: false
 
 # Social Profiles (Omit any to hide icon)
@@ -23,11 +23,11 @@ linkedin_name: "Julian Nonino"
 # Section Toggles (Set to false to hide any section)
 sections:
   spotlight: false
-  projects: true
-  experience: true
-  tech_stack: true
+  projects: false
+  experience: false
+  tech_stack: false
   credentials: true
-  github_activity: true
+  github_activity: false
   contact: true
 
 # Contact
