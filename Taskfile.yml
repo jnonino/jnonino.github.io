@@ -70,7 +70,6 @@ tasks:
       - |
         echo "##########"
         echo "Build site"
-        git config --global --add safe.directory /__w/website/website
         hugo --gc --minify --noBuildLock --enableGitInfo --cleanDestinationDir \
         --printPathWarnings --printI18nWarnings \
         --printMemoryUsage --printUnusedTemplates \
