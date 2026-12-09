@@ -1,3 +1,7 @@
 baseURL: 'https://jnonino.github.io/'
 locale: en-gb
 title: 'Julian Nonino'
+
+services:
+    googleAnalytics:
+        id: 
