@@ -335,7 +335,7 @@
 {{ end }}
 
 <!-- GitHub Activity Section -->
-{{ if and (ne .Site.Params.sections.github_activity false) (index hugo.Data "github_contributions") hugo.Data.github_contributions.weeks }}
+{{ if and (ne .Site.Params.sections.github_activity false) .Site.Params.github }}
 <section id="github-activity" class="portfolio-section">
   <div class="section-heading-row">
     <h2 class="section-title">GitHub Activity</h2>
@@ -343,26 +343,7 @@
 
   <div class="card-spotlight github-activity-card">
     <div class="github-graph-scroll">
-      <div id="github-graph" class="github-graph-table" data-username="{{ replace ($github | default "") "https://github.com/" "" }}">
-        <div class="github-months-row">
-          {{ range hugo.Data.github_contributions.months }}
-          <div class="github-month-label">{{ .name }}</div>
-          {{ end }}
-        </div>
-        <div class="github-weeks-row">
-          {{ range hugo.Data.github_contributions.weeks }}
-          <div class="github-week-col">
-            {{ range . }}
-            {{ if . }}
-            <div class="gh-day" data-level="{{ .level }}" title="{{ .count }} contribution{{ if ne .count 1 }}s{{ end }} on {{ .date }}"></div>
-            {{ else }}
-            <div class="gh-day-empty"></div>
-            {{ end }}
-            {{ end }}
-          </div>
-          {{ end }}
-        </div>
-      </div>
+      <div id="github-graph" class="github-graph-table" data-username="{{ replace ($github | default "") "https://github.com/" "" }}"></div>
     </div>
     <script>
       (function() {
@@ -374,7 +355,7 @@
     </script>
 
     <div class="github-footer">
-      <div id="github-total-text" class="github-total-text"><strong>{{ hugo.Data.github_contributions.total }}</strong> contributions in the last year</div>
+      <div id="github-total-text" class="github-total-text" aria-live="polite"><strong>—</strong> contributions in the last year</div>
       <div class="github-legend">
         <span>Less</span>
         <span class="legend-box level-0"></span>
