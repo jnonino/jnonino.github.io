@@ -262,6 +262,12 @@
       <div>
         <h3 class="tabular-title">{{ .degree }}</h3>
         <p class="tabular-subtitle">{{ .institution }}</p>
+        {{ with .grade }}
+        <p class="tabular-subtitle">Grade: {{ . }}</p>
+        {{ end }}
+        {{ with .details }}
+        <p class="tabular-subtitle">{{ . }}</p>
+        {{ end }}
         {{ with .url }}
         <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="credential-link-pill">
           <span>Programme details</span>
