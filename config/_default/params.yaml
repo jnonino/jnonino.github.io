@@ -33,7 +33,7 @@ sections:
 
 # Contact
 contact_heading: "Let's build something!"
-contact_bio: "Available for AWS and Kubernetes consulting, and CI/CD or platform engineering projects."
+contact_bio: "AWS, Kubernetes and AI consulting, and CI/CD or platform engineering projects."
 
 # Footer
 footer_quote: "Writing clean code. Shipping reliable systems."
