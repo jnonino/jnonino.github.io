@@ -121,5 +121,49 @@
       "institution": "Amazon Web Services",
       "link": "https://www.credly.com/badges/7311386f-001c-47d3-92ef-28fc4f1f41e0/linked_in_profile"
     }
+  ],
+  "courses": [
+    {
+      "years": "2026",
+      "title": "Ultimate AWS Certified Solutions Architect Professional 2026",
+      "institution": "Udemy",
+      "link": "https://www.udemy.com/certificate/UC-5e4d635d-7a02-4f8d-bc98-b925006c7cfe/"
+    },
+    {
+      "years": "2023",
+      "title": "Ultimate AWS Certified Solutions Architect Associate SAA-C03",
+      "institution": "Udemy",
+      "link": "https://www.udemy.com/certificate/UC-2d3da453-792b-4593-a1de-6b669bf425f1/"
+    },
+    {
+      "years": "2019",
+      "title": "Learn Ruby on Rails from Scratch",
+      "institution": "Udemy",
+      "link": "https://www.udemy.com/certificate/UC-W1O1JOPI/"
+    },
+    {
+      "years": "2019",
+      "title": "Getting Started With Ansible",
+      "institution": "Udemy",
+      "link": "https://www.udemy.com/certificate/UC-CK7AGU6S/"
+    },
+    {
+      "years": "2019",
+      "title": "Learn DevOps: The Complete Kubernetes Course",
+      "institution": "Udemy",
+      "link": "https://www.udemy.com/certificate/UC-P1YSYUYM/"
+    },
+    {
+      "years": "2018",
+      "title": "Getting Started with Google Kubernetes Engine",
+      "institution": "Coursera & Google",
+      "link": "https://www.coursera.org/account/accomplishments/verify/YDBVPPEE65LG"
+    },
+    {
+      "years": "2014",
+      "title": "Programming Mobile Applications for Android Handheld Systems",
+      "institution": "Coursera & University of Maryland",
+      "link": "https://www.coursera.org/account/accomplishments/verify/8JR97UGNAV"
+    }
   ]
 }
