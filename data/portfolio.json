@@ -2,6 +2,32 @@
   "spotlight": {},
   "tags": [],
   "projects": [],
+  "education": [
+    {
+      "years": "2026",
+      "degree": "MSc in Information Systems Engineering",
+      "institution": "Universidad Nacional de Córdoba",
+      "url": "https://www.frc.utn.edu.ar/carreras/maestria-en-ingenieria-en-sistemas-de-informacion/"
+    },
+    {
+      "years": "2017",
+      "degree": "Specialization in Information Systems Engineering",
+      "institution": "Universidad Nacional de Córdoba",
+      "url": "https://www.frc.utn.edu.ar/carreras/especializacion-en-ingenieria-en-sistemas-de-informacion/"
+    },
+    {
+      "years": "2012",
+      "degree": "BSc in Computer Engineering",
+      "institution": "Universidad Nacional de Córdoba",
+      "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/academica/escuelas/ingenieria-computacion/carrera-ingenieria-en-computacion/"
+    },
+    {
+      "years": "2006",
+      "degree": "Secondary Education",
+      "institution": "Instituto Adelia María",
+      "url": "institutoamaria.edu.ar"
+    }
+  ],
   "experience": [],
   "credentials": [
     {

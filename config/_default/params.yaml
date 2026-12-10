@@ -25,6 +25,7 @@ sections:
   spotlight: false
   projects: false
   experience: false
+  education: true
   tech_stack: false
   credentials: true
   github_activity: false
