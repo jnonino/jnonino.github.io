@@ -1,7 +1,76 @@
 {
   "spotlight": {},
   "tags": [],
-  "projects": [],
+  "projects": [
+    {
+      "title": "Learning AI",
+      "role": "My AI and Machine Learning learning journey",
+      "description": "A growing set of learning paths, notes, and practical material on agents, model training, inference, model understanding, and AI research.",
+      "tags": [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "LLMs",
+        "Agents"
+      ],
+      "link": "https://jnonino.github.io/learning-ai/",
+      "link_text": "Explore Learning AI",
+      "source_link": "https://github.com/jnonino/learning-ai"
+    },
+    {
+      "title": "Learn Software",
+      "role": "Open software development learning resource",
+      "description": "Structured learning paths and practical guides across programming, software engineering, and AI, with a blog and glossary.",
+      "tags": [
+        "Programming",
+        "Software Engineering",
+        "Artificial Intelligence",
+        "Learning Paths"
+      ],
+      "link": "https://learn-software.com/",
+      "link_text": "Visit Learn Software"
+    },
+    {
+      "title": "Terraform AWS Modules",
+      "role": "Reusable infrastructure modules for AWS",
+      "description": "Published AWS Terraform modules for networking, ECS and Fargate workloads, logging, and supporting infrastructure.",
+      "tags": [
+        "Terraform",
+        "AWS",
+        "ECS/Fargate",
+        "Infrastructure"
+      ],
+      "link": "https://registry.terraform.io/namespaces/cn-terraform",
+      "link_text": "Browse Modules"
+    },
+    {
+      "title": "Docker Images",
+      "role": "Images for developer and cloud workflows",
+      "description": "Public images for CI/CD, AWS and Terraform tooling, documentation builds, and Node.js and Go microservices demos.",
+      "tags": [
+        "Docker",
+        "CI/CD",
+        "AWS",
+        "Terraform",
+        "Developer Tools"
+      ],
+      "link": "https://hub.docker.com/u/cnservices",
+      "link_text": "Browse Images"
+    },
+    {
+      "title": "Repzena",
+      "role": "Offline exercise guide and workout routine builder",
+      "description": "A no-account gym companion with visual exercise guides and a routine builder. Save guides and workouts on your device for offline use.",
+      "tags": [
+        "Fitness",
+        "Offline-first",
+        "Workout Routines",
+        "Privacy"
+      ],
+      "link": "https://repzena.github.io/",
+      "link_text": "Open Repzena",
+      "source_link": "https://github.com/repzena/repzena.github.io"
+    }
+  ],
   "education": [
     {
       "years": "2026",

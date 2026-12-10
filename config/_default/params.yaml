@@ -23,7 +23,7 @@ linkedin_name: "Julian Nonino"
 # Section Toggles (Set to false to hide any section)
 sections:
   spotlight: false
-  projects: false
+  projects: true
   experience: false
   education: true
   tech_stack: false

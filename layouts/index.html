@@ -154,7 +154,7 @@
   </div>
 
   <div class="projects-grid">
-    {{ range first 4 hugo.Data.portfolio.projects }}
+    {{ range first 5 hugo.Data.portfolio.projects }}
     <div class="card-spotlight project-card-item">
       {{ if .image }}
       {{ if .link }}
@@ -189,15 +189,24 @@
       </div>
       <div class="project-card-footer">
         <div class="project-card-divider"></div>
-        <div class="project-card-action-bar">
+        <div class="project-card-action-bar" style="gap: 1rem; flex-wrap: wrap;">
           {{ if .link }}
           <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="project-visit-link">
-            <span>{{ if strings.Contains .link "github.com" }}View Source{{ else }}Visit Site{{ end }}</span>
+            <span>{{ .link_text | default (cond (strings.Contains .link "github.com") "View Source" "Visit Site") }}</span>
             <svg class="visit-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
           </a>
+          {{ with .source_link }}
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="project-visit-link">
+            <span>View Source</span>
+            <svg class="visit-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          {{ end }}
           {{ else }}
           <span class="project-private-label">Self-Hosted</span>
           {{ end }}
