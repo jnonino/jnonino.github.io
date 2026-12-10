@@ -334,6 +334,37 @@
 </section>
 {{ end }}
 
+<!-- Courses -->
+{{ if and (ne .Site.Params.sections.courses false) (index hugo.Data "portfolio") hugo.Data.portfolio.courses }}
+<section id="courses" class="portfolio-section">
+  <div class="section-heading-row">
+    <h2 class="section-title">Courses</h2>
+    <a href="{{ "courses/" | relLangURL }}" class="section-sublink">
+      <span>View All</span>
+      <span class="section-sublink-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="tabular-list">
+    {{ range hugo.Data.portfolio.courses }}
+    <div class="tabular-item">
+      <div class="tabular-date">{{ .years }}</div>
+      <div>
+        <h3 class="tabular-title">{{ .title }}</h3>
+        <p class="tabular-subtitle">{{ .institution }}</p>
+        {{ with .link }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="credential-link-pill">
+          <span>View Course</span>
+          {{ partial "icon/bx-link-external.html" $ }}
+        </a>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
 <!-- GitHub Activity Section -->
 {{ if and (ne .Site.Params.sections.github_activity false) .Site.Params.github }}
 <section id="github-activity" class="portfolio-section">

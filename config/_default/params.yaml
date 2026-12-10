@@ -27,6 +27,7 @@ sections:
   education: true
   tech_stack: false
   credentials: true
+  courses: true
   github_activity: true
   contact: true
 

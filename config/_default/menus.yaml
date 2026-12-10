@@ -8,6 +8,9 @@ main:
   - name: "Education"
     url: "/education/"
     weight: 30
+  - name: "Courses"
+    url: "/courses/"
+    weight: 40
   - name: "Certifications"
     url: "/certifications/"
-    weight: 40
+    weight: 50
