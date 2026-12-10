@@ -1,5 +1,3 @@
-google_analytics: "G-TZMV67H12F"
-
 # Identity & Header
 author: "Julian Nonino"
 brand_text: "JN"
@@ -27,6 +25,7 @@ sections:
   spotlight: false
   projects: false
   experience: false
+  education: true
   tech_stack: false
   credentials: true
   github_activity: false

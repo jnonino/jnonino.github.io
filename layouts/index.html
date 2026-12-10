@@ -1,0 +1,432 @@
+{{ define "main" }}
+
+{{ $isDemo := not .Site.Params.author }}
+{{ $author := .Site.Params.author | default "Alex Rivera" }}
+{{ $role := .Site.Params.role | default "Software Engineer" }}
+{{ $heroDesc := .Site.Params.hero_description | default "Building scalable web applications, distributed systems, and modern developer tooling." }}
+{{ $heroBio := .Site.Params.hero_bio | default "I craft clean code, design robust backend microservices, and build modern reactive interfaces - powered by" }}
+{{ $avatar := .Site.Params.avatar | default (cond $isDemo "/img/avatar.webp" "") }}
+{{ $showVerified := cond (isset .Site.Params "verified_badge") .Site.Params.verified_badge true }}
+
+{{ $github := cond $isDemo "https://github.com/example" .Site.Params.github }}
+{{ $linkedin := cond $isDemo "https://linkedin.com/in/example" .Site.Params.linkedin }}
+{{ $linkedinName := .Site.Params.linkedin_name | default $author }}
+{{ $youtube := cond $isDemo "" .Site.Params.youtube }}
+{{ $x := cond $isDemo "https://x.com/example" (.Site.Params.x | default .Site.Params.twitter) }}
+{{ $email := cond $isDemo "alex@example.com" .Site.Params.email }}
+
+{{ $defaultChips := slice "TypeScript" "Go" "React" "Python" "PostgreSQL" "Docker" }}
+{{ $heroChips := .Site.Params.hero_chips | default $defaultChips }}
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-identity-row">
+    <!-- Clean Circular Avatar -->
+    {{ with $avatar }}
+    <div class="hero-avatar-box">
+      <img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $author }}" class="hero-avatar-img" width="160" height="160" fetchpriority="high">
+    </div>
+    {{ end }}
+
+    <!-- Identity & Socials -->
+    <div class="hero-identity-meta">
+      <h1 class="hero-name-title">
+        {{- $nameParts := split $author " " -}}
+        {{- if gt (len $nameParts) 1 -}}
+          <span>{{ delimit (first (sub (len $nameParts) 1) $nameParts) " " }}</span> <span class="hero-name-last">{{ index $nameParts (sub (len $nameParts) 1) }}{{ if $showVerified }}{{ partial "icon/verified-badge.html" . }}{{ end }}</span>
+        {{- else -}}
+          <span class="hero-name-last">{{ $author }}{{ if $showVerified }}{{ partial "icon/verified-badge.html" . }}{{ end }}</span>
+        {{- end -}}
+      </h1>
+
+      <div class="hero-socials">
+        {{ with $github }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="hero-social-link social-gh" aria-label="GitHub" title="GitHub">
+          {{ partial "icon/bxl-github.html" $ }}
+        </a>
+        {{ end }}
+        {{ with $linkedin }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="hero-social-link social-li" aria-label="LinkedIn" title="LinkedIn">
+          {{ partial "icon/bxl-linkedin.html" $ }}
+        </a>
+        {{ end }}
+        {{ with $youtube }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="hero-social-link social-yt" aria-label="YouTube" title="YouTube">
+          {{ partial "icon/bxl-youtube.html" $ }}
+        </a>
+        {{ end }}
+        {{ with $x }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="hero-social-link social-x" aria-label="X" title="X">
+          {{ partial "icon/bxl-x.html" $ }}
+        </a>
+        {{ end }}
+        {{ with $email }}
+        <a href="mailto:{{ . }}" class="hero-social-link social-em" aria-label="Email" title="Email">
+          {{ partial "icon/bxs-envelope.html" $ }}
+        </a>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+
+  <h2 class="hero-subheading">
+    {{ $role }}
+    {{ with $heroDesc }}
+    <span class="hero-subheading-tagline">
+      - {{ . }}
+    </span>
+    {{ end }}
+  </h2>
+
+  {{ with $heroBio }}
+  <p class="hero-bio-text">
+    {{ . }}
+    {{- with $heroChips -}}
+      {{- $len := len . -}}
+      {{- range $idx, $chip := . -}}
+        {{- if and (gt $len 1) (eq $idx (sub $len 1)) }} and {{ else if gt $idx 0 }} {{ end -}}
+        <span class="tech-chip-pill">{{ $chip }}</span>{{- if lt $idx (sub $len 2) }},{{ end -}}
+      {{- end -}}.
+    {{- end -}}
+  </p>
+  {{ end }}
+
+  <div class="hero-cta-row">
+    <a href="#contact" class="btn-primary">
+      <span>Get in touch</span>
+      <svg class="btn-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+    <a href="#projects" class="btn-secondary">
+      <span>View Projects</span>
+    </a>
+  </div>
+</section>
+
+<!-- Featured Project Spotlight -->
+{{ $spotlight := or hugo.Data.portfolio.spotlight .Site.Params.spotlight }}
+{{ if and (ne .Site.Params.sections.spotlight false) $spotlight }}
+<section class="portfolio-section">
+  <div class="card-spotlight featured-card">
+    {{ with $spotlight.image }}
+    <div class="featured-thumb-wrap">
+      <img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="{{ $spotlight.title }} Preview" class="featured-thumb" loading="lazy" width="600" height="340">
+    </div>
+    {{ end }}
+    <div class="featured-body">
+      <span class="featured-category">{{ $spotlight.category | default "FEATURED PROJECT" }}</span>
+      <h3 class="featured-title">{{ $spotlight.title }}</h3>
+      <p class="featured-desc">{{ $spotlight.description }}</p>
+      {{ with $spotlight.tags }}
+      <div class="featured-tags-row">
+        {{ range . }}
+        <span class="tag-badge">{{ if (reflect.IsMap .) }}{{ .name }}{{ else }}{{ . }}{{ end }}</span>
+        {{ end }}
+      </div>
+      {{ end }}
+      {{ if $spotlight.link }}
+      <div style="margin-top: 0.5rem;">
+        <a href="{{ $spotlight.link }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+          <span>{{ $spotlight.button_text | default "View Repository" }}</span>
+          <svg class="btn-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- Projects Section -->
+{{ if and (ne .Site.Params.sections.projects false) (index hugo.Data "portfolio") hugo.Data.portfolio.projects }}
+<section id="projects" class="portfolio-section">
+  <div class="section-heading-row">
+    <h2 class="section-title">Projects</h2>
+    <a href="{{ "projects/" | relLangURL }}" class="section-sublink">
+      <span>View All</span>
+      <span class="section-sublink-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="projects-grid">
+    {{ range first 4 hugo.Data.portfolio.projects }}
+    <div class="card-spotlight project-card-item">
+      {{ if .image }}
+      {{ if .link }}
+      <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="project-card-thumb-wrap" aria-label="Visit {{ .title }}">
+        <img src="{{ .image | strings.TrimPrefix "/" | relURL }}" alt="{{ .title }} preview" class="project-card-thumb" loading="lazy" width="500" height="280">
+      </a>
+      {{ else }}
+      <div class="project-card-thumb-wrap">
+        <img src="{{ .image | strings.TrimPrefix "/" | relURL }}" alt="{{ .title }} preview" class="project-card-thumb" loading="lazy" width="500" height="280">
+      </div>
+      {{ end }}
+      {{ end }}
+      <div class="project-card-info">
+        <div class="project-card-title-row">
+          {{ if .link }}
+          <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="project-card-title-link">
+            <h3 class="project-card-title">{{ .title }}</h3>
+          </a>
+          {{ else }}
+          <h3 class="project-card-title">{{ .title }}</h3>
+          {{ end }}
+        </div>
+        {{ if .role }}
+        <p class="project-card-role">{{ .role }}</p>
+        {{ end }}
+        <p class="project-card-desc">{{ .description }}</p>
+        <div class="featured-tags-row">
+          {{ range .tags }}
+          <span class="tag-badge">{{ if (reflect.IsMap .) }}{{ .name }}{{ else }}{{ . }}{{ end }}</span>
+          {{ end }}
+        </div>
+      </div>
+      <div class="project-card-footer">
+        <div class="project-card-divider"></div>
+        <div class="project-card-action-bar">
+          {{ if .link }}
+          <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="project-visit-link">
+            <span>{{ if strings.Contains .link "github.com" }}View Source{{ else }}Visit Site{{ end }}</span>
+            <svg class="visit-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          {{ else }}
+          <span class="project-private-label">Self-Hosted</span>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+
+  <div class="section-center-cta">
+    <a href="{{ "projects/" | relLangURL }}" class="btn-primary btn-sm">
+      <span>Explore All Projects</span>
+      <svg class="btn-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+  </div>
+</section>
+{{ end }}
+
+<!-- Experience Timeline -->
+{{ if and (ne .Site.Params.sections.experience false) (index hugo.Data "portfolio") hugo.Data.portfolio.experience }}
+<section id="experience" class="portfolio-section">
+  <div class="section-heading-row">
+    <h2 class="section-title">Experience</h2>
+    <a href="{{ "experience/" | relLangURL }}" class="section-sublink">
+      <span>View Details</span>
+      <span class="section-sublink-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="tabular-list">
+    {{ range hugo.Data.portfolio.experience }}
+    <div class="tabular-item">
+      <div class="tabular-date">{{ .years }}</div>
+      <div>
+        <h3 class="tabular-title">{{ .title }}</h3>
+        <p class="tabular-subtitle">{{ .company }}</p>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<!-- Education -->
+{{ if and (ne .Site.Params.sections.education false) (index hugo.Data "portfolio") hugo.Data.portfolio.education }}
+<section id="education" class="portfolio-section">
+  <div class="section-heading-row">
+    <h2 class="section-title">Education</h2>
+    <a href="{{ "education/" | relLangURL }}" class="section-sublink">
+      <span>View All</span>
+      <span class="section-sublink-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="tabular-list">
+    {{ range hugo.Data.portfolio.education }}
+    <div class="tabular-item">
+      <div class="tabular-date">{{ .years }}</div>
+      <div>
+        <h3 class="tabular-title">{{ .degree }}</h3>
+        <p class="tabular-subtitle">{{ .institution }}</p>
+        {{ with .grade }}
+        <p class="tabular-subtitle">Grade: {{ . }}</p>
+        {{ end }}
+        {{ with .details }}
+        <p class="tabular-subtitle">{{ . }}</p>
+        {{ end }}
+        {{ with .url }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="credential-link-pill">
+          <span>Programme details</span>
+          {{ partial "icon/bx-link-external.html" $ }}
+        </a>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<!-- Tech Stack Tags -->
+{{ if and (ne .Site.Params.sections.tech_stack false) (index hugo.Data "portfolio") hugo.Data.portfolio.tags }}
+<div class="tech-stack-wrapper">
+  <div class="tech-stack-track">
+    {{ range hugo.Data.portfolio.tags }}
+      {{ range .items }}
+      <span class="tech-stack-pill">{{ . }}</span>
+      {{ end }}
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
+<!-- Certifications & Credentials -->
+{{ if and (ne .Site.Params.sections.credentials false) (index hugo.Data "portfolio") hugo.Data.portfolio.credentials }}
+<section id="credentials" class="portfolio-section">
+  <div class="section-heading-row">
+    <h2 class="section-title">Certifications</h2>
+    <a href="{{ "certifications/" | relLangURL }}" class="section-sublink">
+      <span>View All</span>
+      <span class="section-sublink-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="tabular-list">
+    {{ range hugo.Data.portfolio.credentials }}
+    <div class="tabular-item">
+      <div class="tabular-date">{{ .years }}</div>
+      <div>
+        <h3 class="tabular-title">{{ .title }}</h3>
+        <p class="tabular-subtitle">{{ .institution }}</p>
+        {{ if .link }}
+        <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="credential-link-pill">
+          <span>Verify Credential</span>
+          {{ partial "icon/bx-link-external.html" . }}
+        </a>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<!-- GitHub Activity Section -->
+{{ if and (ne .Site.Params.sections.github_activity false) (index hugo.Data "github_contributions") hugo.Data.github_contributions.weeks }}
+<section id="github-activity" class="portfolio-section">
+  <div class="section-heading-row">
+    <h2 class="section-title">GitHub Activity</h2>
+  </div>
+
+  <div class="card-spotlight github-activity-card">
+    <div class="github-graph-scroll">
+      <div id="github-graph" class="github-graph-table" data-username="{{ replace ($github | default "") "https://github.com/" "" }}">
+        <div class="github-months-row">
+          {{ range hugo.Data.github_contributions.months }}
+          <div class="github-month-label">{{ .name }}</div>
+          {{ end }}
+        </div>
+        <div class="github-weeks-row">
+          {{ range hugo.Data.github_contributions.weeks }}
+          <div class="github-week-col">
+            {{ range . }}
+            {{ if . }}
+            <div class="gh-day" data-level="{{ .level }}" title="{{ .count }} contribution{{ if ne .count 1 }}s{{ end }} on {{ .date }}"></div>
+            {{ else }}
+            <div class="gh-day-empty"></div>
+            {{ end }}
+            {{ end }}
+          </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+    <script>
+      (function() {
+        var s = document.currentScript.previousElementSibling;
+        if (s && s.scrollWidth > s.clientWidth) {
+          s.scrollLeft = s.scrollWidth;
+        }
+      })();
+    </script>
+
+    <div class="github-footer">
+      <div id="github-total-text" class="github-total-text"><strong>{{ hugo.Data.github_contributions.total }}</strong> contributions in the last year</div>
+      <div class="github-legend">
+        <span>Less</span>
+        <span class="legend-box level-0"></span>
+        <span class="legend-box level-1"></span>
+        <span class="legend-box level-2"></span>
+        <span class="legend-box level-3"></span>
+        <span class="legend-box level-4"></span>
+        <span>More</span>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- Contact Section -->
+{{ if ne .Site.Params.sections.contact false }}
+<section id="contact" class="portfolio-section" style="margin-bottom: 4rem;">
+  <div class="section-heading-row">
+    <h2 class="section-title">{{ .Site.Params.contact_heading | default "Let's work together." }}</h2>
+  </div>
+
+  <div class="contact-section-content">
+    <div>
+      <p class="hero-bio-text">
+        {{ .Site.Params.contact_bio | default "Available for full-stack engineering roles, distributed systems consulting, and technical architecture. Open to discuss web performance, backend scalability, and open-source tooling." }}
+      </p>
+    </div>
+
+    <div class="contact-actions-list">
+      {{ with $email }}
+      <a href="mailto:{{ . }}" class="contact-action-card">
+        <div class="contact-action-left">
+          <div class="contact-action-icon">
+            {{ partial "icon/contact-email.html" $ }}
+          </div>
+          <div>
+            <div class="contact-action-label">DIRECT EMAIL</div>
+            <div class="contact-action-value">{{ . }}</div>
+          </div>
+        </div>
+        <span class="contact-action-arrow">→</span>
+      </a>
+      {{ end }}
+
+      {{ with $linkedin }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="contact-action-card">
+        <div class="contact-action-left">
+          <div class="contact-action-icon">
+            {{ partial "icon/contact-linkedin.html" $ }}
+          </div>
+          <div>
+            <div class="contact-action-label">CONNECT ON LINKEDIN</div>
+            <div class="contact-action-value">{{ $linkedinName }}</div>
+          </div>
+        </div>
+        <span class="contact-action-arrow">→</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

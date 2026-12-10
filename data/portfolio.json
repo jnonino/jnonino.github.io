@@ -2,6 +2,36 @@
   "spotlight": {},
   "tags": [],
   "projects": [],
+  "education": [
+    {
+      "years": "2026",
+      "degree": "MSc in Information Systems Engineering",
+      "institution": "Universidad Nacional de Córdoba",
+      "url": "https://www.frc.utn.edu.ar/carreras/maestria-en-ingenieria-en-sistemas-de-informacion/",
+      "grade": "9.5/10"
+    },
+    {
+      "years": "2017",
+      "degree": "Specialization in Information Systems Engineering",
+      "institution": "Universidad Nacional de Córdoba",
+      "url": "https://www.frc.utn.edu.ar/carreras/especializacion-en-ingenieria-en-sistemas-de-informacion/",
+      "grade": "9.44/10"
+    },
+    {
+      "years": "2012",
+      "degree": "BSc in Computer Engineering",
+      "institution": "Universidad Nacional de Córdoba",
+      "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/academica/escuelas/ingenieria-computacion/carrera-ingenieria-en-computacion/",
+      "grade": "7.65/10"
+    },
+    {
+      "years": "2006",
+      "degree": "Secondary Education",
+      "institution": "Instituto Adelia María",
+      "url": "institutoamaria.edu.ar",
+      "grade": "8.64/10"
+    }
+  ],
   "experience": [],
   "credentials": [
     {
@@ -9,6 +39,12 @@
       "title": "AWS Certified Solutions Architect - Professional",
       "institution": "Amazon Web Services",
       "link": "https://www.credly.com/badges/dcbbe110-77d6-48fd-83d4-73200bb0b11b"
+    },
+    {
+      "years": "2025",
+      "title": "Graded Examinations in Spoken English (GESE)",
+      "institution": "Trinity College London",
+      "link": "https://certificates.trinitycollege.com/e8361055-9c2a-4a37-b02b-f964a03ccf3a#acc.ZEudFtgj"
     },
     {
       "years": "2023",
