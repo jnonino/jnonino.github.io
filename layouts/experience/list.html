@@ -2,9 +2,8 @@
 <style>
   .experience-company-group + .experience-company-group { margin-top: 2.75rem; }
   .experience-company-heading { margin-bottom: 1.1rem; }
-  .experience-company-link { display: inline-flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; }
+  .experience-company-link { color: inherit; text-decoration: none; }
   .experience-company-link:hover { color: var(--text-primary); }
-  .experience-company-favicon { display: block; width: 2.5rem; height: 2.5rem; padding: .35rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--bg); object-fit: contain; }
   .experience-company-roles { margin-top: 1rem; }
   .experience-role-summary { margin-top: .65rem; color: var(--text-secondary); font-size: .9rem; line-height: 1.65; }
   .experience-role-bullets { margin-top: .65rem; }
@@ -34,7 +33,6 @@
         <h2 class="tabular-title">
           {{ with .website }}
           <a class="experience-company-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
-            <img class="experience-company-favicon" src="{{ printf "https://www.google.com/s2/favicons?domain_url=%s&sz=64" (. | urlquery) }}" alt="" width="40" height="40" loading="lazy" decoding="async">
             <span>{{ $company.company }}</span>
           </a>
           {{ else }}{{ .company }}{{ end }}
