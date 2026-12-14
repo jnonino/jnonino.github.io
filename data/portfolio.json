@@ -112,7 +112,8 @@
           "summary": "Over the past few months I've been leading the AWS infrastructure work for a new cryptographic solution, building it out end-to-end with Terraform. In parallel, I'm driving our migration to GitHub Actions, including deploying self-hosted runners on AWS to give us more control over performance, security, and cost. It's been a great mix of infrastructure-as-code and CI/CD modernisation at scale.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://copper.co/"
     },
     {
       "company": "AnyVan",
@@ -124,7 +125,8 @@
           "summary": "Fixed-term contract to work on helping the Data Engineering team with key infrastructure bits. The first is to deploy a Kubernetes cluster from scratch using EKS in AWS. The purpose of this cluster is to deploy Airbyte, a tool to build data ingestion pipelines. Second is to help provide engineers in the company a simplified way to interact with Snowflake from their computers.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://www.anyvan.com/"
     },
     {
       "company": "Holland & Barrett",
@@ -142,7 +144,8 @@
           "summary": "As part of the Platform as a Service team, I develop and maintain our self-service infrastructure (Kubernetes and Kafka clusters, RDS databases, Helm charts and Terraform modules) enabling engineering squads to deploy to production independently. I drive automation of routine tasks (patching, scaling, certificate renewal) using tools such as Renovate, minimising manual effort and accelerating delivery.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://www.hollandandbarrett.com/"
     },
     {
       "company": "Lendable",
@@ -154,7 +157,8 @@
           "summary": "Developed and maintained the Loans platform, driving automation enhancements and spearheading the implementation of Atlantis to standardise and streamline Terraform workflows.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://www.lendable.co.uk/"
     },
     {
       "company": "Universidad Nacional de Córdoba",
@@ -202,7 +206,8 @@
           "summary": "Supported teaching staff in the 2010 introductory Physics admission course, delivering tutorials and lab assistance to facilitate student understanding and success.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://www.unc.edu.ar/"
     },
     {
       "company": "Armakuni",
@@ -214,7 +219,8 @@
           "summary": "Consulted for Armakuni clients (including Royal Bank of Scotland, Daisie, Baringa and UBS) designing and delivering Terraform modules and end-to-end CI/CD pipelines. Coached engineering teams on DevOps best practices and culture, and developed tailored learning materials to accelerate adoption of DevOps and Infrastructure as Code practices.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://www.armakuni.com/"
     },
     {
       "company": "IncluIT",
@@ -226,7 +232,8 @@
           "summary": "Delivered DevOps engineering services for US clients (including Relus, Cloudreach, Lands’ End and the NFL) migrating applications from EC2 to Kubernetes-based containers and building data pipelines to ingest and process social-media metrics.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://incluit.com/"
     },
     {
       "company": "Globant",
@@ -238,7 +245,8 @@
           "summary": "Implemented CI/CD infrastructure for Globant clients (building Jenkins pipelines and AWS ECS deployments for Southwest Airlines) and containerised applications with Docker, deploying them to Kubernetes clusters for ZapLabs, enhancing scalability and deployment speed.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://www.globant.com/"
     },
     {
       "company": "Intel",
@@ -253,7 +261,8 @@
             "Contributed to two Corporate Products Recognitions (Jul 2016 & Nov 2016) for customer focus, quality and innovation."
           ]
         }
-      ]
+      ],
+      "website": "https://www.intel.com/"
     },
     {
       "company": "Arris",
@@ -265,7 +274,8 @@
           "summary": "Following Arris's acquisition of Motorola Mobility's Home division, I joined the Whole Home Solution project as an Android developer. As the Argentina-based member of the Seattle Build Team, I crafted and maintained build, signing and publishing scripts for all project applications, ensuring reliable and automated release processes.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://www.arris.com/"
     },
     {
       "company": "Motorola",
@@ -277,7 +287,8 @@
           "summary": "Joined Motorola Mobility as a JavaScript developer on the DreamGallery project immediately after earning my Computer Engineering degree. Recognised for my CI passion, I was promoted to Configuration Manager—overseeing a large Subversion repository and managing Jenkins pipelines for a programme of 13 Scrum teams (8 developers each), ensuring consistent, automated build and release processes.",
           "bullets": []
         }
-      ]
+      ],
+      "website": "https://www.motorola.com/"
     }
   ],
   "credentials": [
