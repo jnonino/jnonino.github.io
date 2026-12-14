@@ -228,6 +228,12 @@
 </section>
 {{ end }}
 
+<style>
+  .experience-home-roles { display: grid; gap: .35rem; margin-top: .3rem; }
+  .experience-home-role { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+  .experience-home-role .tabular-date { font-size: .7rem; }
+</style>
+
 <!-- Experience Timeline -->
 {{ if and (ne .Site.Params.sections.experience false) (index hugo.Data "portfolio") hugo.Data.portfolio.experience }}
 <section id="experience" class="portfolio-section">
@@ -244,8 +250,15 @@
     <div class="tabular-item">
       <div class="tabular-date">{{ .years }}</div>
       <div>
-        <h3 class="tabular-title">{{ .title }}</h3>
-        <p class="tabular-subtitle">{{ .company }}</p>
+        <h3 class="tabular-title">{{ .company }}</h3>
+        <div class="experience-home-roles">
+          {{ range .roles }}
+          <div class="experience-home-role">
+            <span class="tabular-subtitle">{{ .title }}</span>
+            <span class="tabular-date">{{ .years }}</span>
+          </div>
+          {{ end }}
+        </div>
       </div>
     </div>
     {{ end }}
