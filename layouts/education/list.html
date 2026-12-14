@@ -1,4 +1,8 @@
 {{ define "main" }}
+<style>
+  .education-institution-link { color: inherit; text-decoration: none; }
+  .education-institution-link:hover { color: var(--text-primary); }
+</style>
 <div class="dedicated-page-wrapper">
   <div class="dedicated-page-header">
     <a href="{{ site.Home.RelPermalink }}" class="dedicated-back-link">Back to Home</a>
@@ -12,7 +16,14 @@
       <div class="tabular-date">{{ .years }}</div>
       <div>
         <h2 class="tabular-title">{{ .degree }}</h2>
-        <p class="tabular-subtitle">{{ .institution }}</p>
+        <p class="tabular-subtitle">
+          {{ $education := . }}
+          {{ with .website }}
+          <a class="education-institution-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ $education.institution }}</span>
+          </a>
+          {{ else }}{{ .institution }}{{ end }}
+        </p>
         {{ with .grade }}
         <p class="tabular-subtitle">Grade: {{ . }}</p>
         {{ end }}

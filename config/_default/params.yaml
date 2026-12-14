@@ -23,7 +23,7 @@ linkedin_name: "Julian Nonino"
 sections:
   spotlight: false
   projects: true
-  experience: false
+  experience: true
   education: true
   tech_stack: false
   credentials: true

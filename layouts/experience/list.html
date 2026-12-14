@@ -1,0 +1,72 @@
+{{ define "main" }}
+<style>
+  .experience-company-group + .experience-company-group { margin-top: 2.75rem; }
+  .experience-company-heading { margin-bottom: 1.1rem; }
+  .experience-company-link { color: inherit; text-decoration: none; }
+  .experience-company-link:hover { color: var(--text-primary); }
+  .experience-company-roles { margin-top: 1rem; }
+  .experience-role-summary { margin-top: .65rem; color: var(--text-secondary); font-size: .9rem; line-height: 1.65; }
+  .experience-role-bullets { margin-top: .65rem; }
+  .experience-home-roles { display: grid; gap: .35rem; margin-top: .3rem; }
+  .experience-home-role { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+  .experience-home-role .tabular-date { font-size: .7rem; }
+</style>
+<div class="dedicated-page-wrapper">
+  <div class="dedicated-page-header">
+    <a href="{{ site.Home.RelPermalink }}" class="dedicated-back-link">
+      <svg class="back-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>Back to Home</span>
+    </a>
+
+    <h1 class="dedicated-page-title">{{ .Title }}</h1>
+    <p class="dedicated-page-desc">{{ .Description }}</p>
+  </div>
+
+  <div class="experience-groups">
+    {{ range hugo.Data.portfolio.experience }}
+    <section class="experience-company-group" aria-label="Experience at {{ .company }}">
+      {{ $company := . }}
+      <div class="tabular-item experience-company-heading">
+        <div class="tabular-date">{{ .years }}</div>
+        <h2 class="tabular-title">
+          {{ with .website }}
+          <a class="experience-company-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ $company.company }}</span>
+          </a>
+          {{ else }}{{ .company }}{{ end }}
+        </h2>
+      </div>
+      <div class="timeline-container experience-company-roles">
+        {{ range $role := .roles }}
+        <article class="timeline-row">
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date-row">
+              <span class="timeline-date">{{ $role.years }}</span>
+              {{ if strings.Contains $role.years "Present" }}
+              <span class="timeline-status-badge"><span class="status-pulse-dot"></span>Current</span>
+              {{ end }}
+            </div>
+            <h3 class="timeline-title">{{ $role.title }}</h3>
+            {{ with $role.summary }}
+            <p class="experience-role-summary">{{ . }}</p>
+            {{ end }}
+            {{ with $role.bullets }}
+            <ul class="timeline-bullets experience-role-bullets">
+              {{ range . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            {{ end }}
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
