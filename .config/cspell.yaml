@@ -47,6 +47,7 @@ dictionaries:
   - terraform
   - typescript
   - web-services
+  - custom-dict
 
 ignorePaths: []
 
@@ -57,3 +58,7 @@ ignoreRegExpList:
   - "\\{\\{<[^>]*>\\}\\}"             # Hugo inline shortcodes (e.g., {{< icon >}})
   - "\\{\\{%[\\s\\S]*?%\\}\\} "       # Hugo block shortcodes (e.g., {{% alert %}})
   - "\\{\\{[^%][^<][\\s\\S]*?\\}\\} " # Hugo template variables/expressions (e.g., {{ .Site.Title }})
+
+dictionaryDefinitions:
+  - name: custom-dict
+    path: "./custom-dict.txt"
