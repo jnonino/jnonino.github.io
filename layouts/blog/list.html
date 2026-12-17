@@ -1,0 +1,43 @@
+{{ define "main" }}
+<style>
+  .blog-list { margin-top: 1rem; }
+  .blog-list-item { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .blog-list-item:last-child { border-bottom: 0; }
+  .blog-post-link:hover { color: var(--accent); }
+  .blog-post-summary { margin-top: .45rem; color: var(--text-secondary); font-size: .9rem; line-height: 1.65; }
+  .blog-empty-state { color: var(--text-muted); font-size: .95rem; }
+</style>
+<div class="dedicated-page-wrapper">
+  <div class="dedicated-page-header">
+    <a href="{{ site.Home.RelPermalink }}" class="dedicated-back-link">
+      <svg class="back-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>Back to Home</span>
+    </a>
+    <h1 class="dedicated-page-title">{{ .Title }}</h1>
+    <p class="dedicated-page-desc">{{ .Description }}</p>
+  </div>
+
+  {{ $posts := .RegularPages.ByDate.Reverse }}
+  {{ if gt (len $posts) 0 }}
+  <div class="tabular-list blog-list">
+    {{ range $posts }}
+    <article class="tabular-item blog-list-item">
+      <time class="tabular-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      <div>
+        <h2 class="tabular-title"><a class="blog-post-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ if .Description }}
+        <p class="blog-post-summary">{{ .Description }}</p>
+        {{ else if .Summary }}
+        <p class="blog-post-summary">{{ .Summary | plainify | truncate 220 }}</p>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  {{ else }}
+  <p class="blog-empty-state">No posts published yet.</p>
+  {{ end }}
+</div>
+{{ end }}
