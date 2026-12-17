@@ -11,7 +11,7 @@ tags:
   - Developer Experience
 ---
 
-> *It is a typical Wednesday morning, you are on the daily standup, and everyone is reporting about what they did yesterday and what they are planning to work on today. Nothing unusual until one of your colleagues says: "yesterday I asked Claude Code to update settings across more than two hundred repositories that were using a certain variable and create a PR on each of them". As the team leader, your first reaction is: "wait, what? We do not have Claude Code to do this". The answer you receive is so simple but at the same time so dangerous, "I pay for it for my personal projects and thought it would save me a lot of effort to use it at work too".*
+> *It is a typical Wednesday morning, you are on the daily stand-up, and everyone is reporting about what they did yesterday and what they are planning to work on today. Nothing unusual until one of your colleagues says: "yesterday I asked Claude Code to update settings across more than two hundred repositories that were using a certain variable and create a PR on each of them". As the team leader, your first reaction is: "wait, what? We do not have Claude Code to do this". The answer you receive is so simple but at the same time so dangerous, "I pay for it for my personal projects and thought it would save me a lot of effort to use it at work too".*
 
 ## Shadow AI
 
