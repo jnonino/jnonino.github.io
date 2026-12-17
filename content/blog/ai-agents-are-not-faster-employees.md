@@ -1,6 +1,6 @@
 ---
 title: "AI agents are not faster employees"
-date: 2026-12-17
+date: 2026-08-12
 description: "AI agents are not accountable for their actions. Then, should they have the same access level as someone who is?"
 author: "Julian Nonino"
 draft: false
