@@ -37,6 +37,12 @@ If your engineers are motivated to use AI to remove friction, your organisation 
 
 By this I mean that engineers and users should find it easy to use AI in the right way, it should not be complicated. As a CTO or someone in charge of AI adoption, you need to put the right tools in the hands of your engineers and users and, most importantly, those tools have to be useful for them. Someone trying to complete a task or achieve a goal needs to have the right tools, and when you do not provide them they will find them themselves. So if you have a contract with an AI provider like Anthropic or OpenAI with lots of restrictions and security hardening, it might look great, but if it is hard to use or does not help to complete tasks then the engineer might look for other models or bypass checks to achieve the goal efficiently.
 
+## Sandbox first
+
+In my opinion there should exist a sandbox environment controlled by the organisation, with the permissions that are usually required. Agents should run in this sandbox when triggered by humans. Engineers should ask for approval if the agent is trying to do something that is not allowed by the sandbox environment.
+
+If there are autonomous agents, they should never have credentials that allow them to make irreversible changes, like deleting a database.
+
 ## Tool-first thinking
 
 Have you ever heard someone saying things like *"everyone is using this or that AI tool, we should use it here"*? Or *"we need AI in this company, which tool should we buy?"* This tool-first thinking leads to great spending and no direction. Instead, we should be asking ourselves, **"what are we trying to achieve, how are we going to measure it and, what controls do we need around it?"**
