@@ -14,6 +14,9 @@ avatar: "/img/avatar.jpeg"    # Stored in static/img/
 site_image: "/img/share.jpg"  # OpenGraph share preview
 verified_badge: false
 
+# Google Analytics
+google_analytics: "G-TZMV67H12F"
+
 # Social Profiles (Omit any to hide icon)
 github: "https://github.com/jnonino"
 linkedin: "https://linkedin.com/in/jnonino"
