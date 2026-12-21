@@ -1,6 +1,6 @@
 ---
 title: "Constrain: limiting what AI agents can do"
-date: 2026-09-24
+date: 2026-10-04
 description: "If we want AI agents to act and be productive, we need to provide an environment where they can act safely."
 author: "Julian Nonino"
 draft: false
